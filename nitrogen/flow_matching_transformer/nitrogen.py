@@ -182,8 +182,7 @@ class NitroGen(torch.nn.Module):
         self.vision_hidden_size = config.vision_hidden_size
 
         if "siglip" in config.vision_encoder_name:
-            model = SiglipVisionModel.from_pretrained(config.vision_encoder_name)
-            self.vision_encoder = model.vision_model
+            self.vision_encoder = SiglipVisionModel.from_pretrained(config.vision_encoder_name)
             self.vision_encoder_type = "siglip"
         else:
             self.vision_encoder = AutoModel.from_pretrained(config.vision_encoder_name)
