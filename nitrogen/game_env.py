@@ -471,7 +471,15 @@ class GamepadEnv(Env):
         self.bbox = (l, t, r - l, b - t)
 
         # Initialize speedhack client if using DLL injection
-        self.speedhack_client = xsh.Client(process_id=self.game_pid, arch=self.game_arch)
+        # Retry connection to allow the injected DLL time to create its named pipe
+        for attempt in range(10):
+            try:
+                self.speedhack_client = xsh.Client(process_id=self.game_pid, arch=self.game_arch)
+                break
+            except Exception as e:
+                if attempt == 9:
+                    raise
+                time.sleep(0.5)
 
         # Get the screenshot backend
         if screenshot_backend == "dxcam":
